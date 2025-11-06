@@ -100,6 +100,11 @@ const formUnion = z.discriminatedUnion('type', [
       .min(1, { message: 'Sentry DSN is required' })
       .refine((dsn) => dsn.startsWith('https://'), 'Sentry DSN must start with https://'),
   }),
+  z.object({
+    type: z.literal('axiom'),
+    api_token: z.string().min(1, { message: 'API token is required' }),
+    dataset_name: z.string().min(1, { message: 'Dataset name is required' })
+  })
 ])
 
 const formSchema = z
@@ -186,6 +191,7 @@ export function LogDrainDestinationSheetForm({
   const [newCustomHeader, setNewCustomHeader] = useState({ name: '', value: '' })
   const track = useTrack()
 
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     values: {
@@ -201,6 +207,8 @@ export function LogDrainDestinationSheetForm({
       username: defaultConfig?.username || '',
       password: defaultConfig?.password || '',
       dsn: defaultConfig?.dsn || '',
+      dataset_name: defaultConfig?.dataset_name || '',
+      api_name: defaultConfig?.api_name || '',
     },
   })
 
@@ -510,6 +518,26 @@ export function LogDrainDestinationSheetForm({
                           .
                         </>
                       }
+                    />
+                  </div>
+                )}
+                {type === 'axiom' && (
+                  <div className="grid gap-4 px-content">
+                    <LogDrainFormItem
+                      type="text"
+                      value="dataset_name"
+                      label="Dataset name"
+                      placeholder='dataset'
+                      formControl={form.control}
+                      description={"Name of the dataset in Axiom where the logs will be sent."}
+                    />
+                    <LogDrainFormItem
+                      type="text"
+                      value="api_token"
+                      label="API Token"
+                      placeholder='xaat-00000000-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+                      formControl={form.control}
+                      description={""}
                     />
                   </div>
                 )}
