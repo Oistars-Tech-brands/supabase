@@ -54,6 +54,6 @@ overrides:
   '@tanstack/directive-functions-plugin>vite': 'catalog:'
   '@tanstack/react-start-plugin>vite': 'catalog:'
   'vinxi>vite': 'catalog:'
-  'refractor>prismjs': ^1.30.0 
+  'refractor>prismjs': ^1.30.0
   esbuild: ^0.25.2
   tmp: ^0.2.4
